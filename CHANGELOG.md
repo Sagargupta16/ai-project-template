@@ -5,6 +5,7 @@
 ### Security
 - The runtime base moves from `gcr.io/distroless/cc-debian13:nonroot` to `cgr.dev/chainguard/python`, pinned by digest. Debian trixie had no fixed version for the 31 glibc, gcc-14 and OpenSSL findings Trivy reported on the image; the Wolfi packages in the new base are newer. The app still runs on the uv-managed Python and venv from the builder, as non-root, with no shell or package manager.
 - The Docker workflow imports the compiled libraries inside the running image, so a system library missing from the base fails CI.
+- The image scan uploads its results as `trivy-image`. Under `trivy` it replaced the results of the file scan in the Security tab, which hid findings in `uv.lock`.
 - Not changed: `pillow` 13.0.0 (CVE-2026-137940), `orjson` and `bleach` 6.4.0 have no newer release on PyPI.
 
 ## [3.1.2] - 2026-11-01
