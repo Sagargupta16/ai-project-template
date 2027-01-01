@@ -71,7 +71,7 @@ If you're about to put a tool into `services/` or an agent into `tools/`, stop a
 - **Ruff format** with double quotes. Same tool handles lint + format.
 - **mypy** configured in `pyproject.toml` and enforced in CI: `uv run mypy src`.
 - **CI** (`.github/workflows/ci.yml`) runs `uv sync --locked`, ruff check, ruff format check, mypy and pytest; any failure fails the build.
-- **Docker**: multi-stage `Dockerfile`. The builder installs only what `uv.lock` pins (`uv sync --locked --no-build`, extras `ml llm api`) on a uv-managed Python; the runtime is `gcr.io/distroless/cc-debian13:nonroot` with no shell, apt or uv, so add any build step to the builder stage. It runs uvicorn from the venv and has a `HEALTHCHECK` on `/health`. A `notebook` stage (builder plus the `jupyter` extra) sits before the runtime stage for the compose `notebook` service; keep the runtime stage last so a plain build stays distroless. CI runs the image until healthy.
+- **Docker**: multi-stage `Dockerfile`. The builder installs only what `uv.lock` pins (`uv sync --locked --no-build`, extras `ml llm api`) on a uv-managed Python; the runtime is `cgr.dev/chainguard/python` pinned by digest, with no shell, package manager or uv, so add any build step to the builder stage. It runs uvicorn from the venv and has a `HEALTHCHECK` on `/health`. A `notebook` stage (builder plus the `jupyter` extra) sits before the runtime stage for the compose `notebook` service; keep the runtime stage last so a plain build gives the API image. CI runs the image until healthy.
 - **Pre-commit** blocks files >5MB. Large data does not belong in the repo -- use DVC or cloud storage.
 - **pytest-asyncio** is in auto mode. Async tests do not need decorators.
 

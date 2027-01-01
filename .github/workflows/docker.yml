@@ -78,6 +78,9 @@ jobs:
             exit 1
           fi
           curl -fsS http://127.0.0.1:8000/health
+          # /health loads none of the compiled libraries, so import them all: a
+          # system library missing from the runtime base fails here
+          docker exec smoke python -c "import numpy, pandas, sklearn.ensemble, matplotlib.pyplot, seaborn, openpyxl, joblib, anthropic, openai, tiktoken"
           docker rm -f smoke
 
       - name: Build notebook target (docker compose `notebook` service)
@@ -99,4 +102,4 @@ jobs:
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: trivy-results.sarif
-          category: trivy
+          category: trivy-image

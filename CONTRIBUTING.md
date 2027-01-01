@@ -26,7 +26,7 @@ uv run mypy src
 make test
 ```
 
-The pull request template also asks you to run the behavior, not only the checks: start `make api` and call the endpoint for API changes, and run `make eval` for eval changes. If you touch the `Dockerfile`, build it and check `GET /health` on the running container; the runtime stage is distroless (no shell, apt or uv), so build steps belong in the builder stage.
+The pull request template also asks you to run the behavior, not only the checks: start `make api` and call the endpoint for API changes, and run `make eval` for eval changes. If you touch the `Dockerfile`, build it and check `GET /health` on the running container; the runtime stage has no shell, package manager or uv, so build steps belong in the builder stage.
 
 The pre-commit hooks run ruff (check with `--fix`, then format), whitespace and end-of-file fixers, YAML, TOML and JSON checks, a 5000 KB large-file limit, merge and case conflict checks, private-key detection, LF line endings and gitleaks.
 
