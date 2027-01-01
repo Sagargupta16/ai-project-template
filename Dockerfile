@@ -34,7 +34,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8888
 CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
 
-FROM cgr.dev/chainguard/python:latest@sha256:174707db8b69d8d79493270fadcff3f3b9b687ea59c8915e80f3cfc30cff71d3
+FROM cgr.dev/chainguard/python:latest@sha256:6a6c98d31abfcdfe7c2af1ff6195ef4288fcdf803dafdbd13069308e2bad2b89
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
