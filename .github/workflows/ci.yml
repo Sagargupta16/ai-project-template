@@ -33,7 +33,7 @@ jobs:
         run: uv run --locked --no-build pytest -q
 
   security:
-    uses: Sagargupta16/shared-workflows/.github/workflows/security-scan.yml@2ff951aabcc33fc4f205a75bab0ff40dabc154f6 # main
+    uses: Sagargupta16/shared-workflows/.github/workflows/security-scan.yml@3dcd204661611b1b386a532e1901afb5518d4a38 # main
     permissions:
       contents: read
       security-events: write
