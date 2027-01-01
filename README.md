@@ -67,7 +67,7 @@ ai-project-template/
   notebooks/       # numbered exploratory notebooks
   data/            # raw/ interim/ processed/ external/
   models/          # trained artifacts (gitignored)
-  Dockerfile       # multi-stage: uv builder, distroless runtime serving the FastAPI app
+  Dockerfile       # multi-stage: uv builder, shell-less runtime serving the FastAPI app
   docker-compose.yml  # api + notebook services
   AGENTS.md        # canonical spec for coding agents
   CLAUDE.md        # points at AGENTS.md (Claude Code)
@@ -117,7 +117,7 @@ docker run -p 8000:8000 ai-project    # serves src.api.main:app; GET /health
 docker compose up notebook            # Jupyter on :8888 (Dockerfile `notebook` target)
 ```
 
-The `Dockerfile` ends on the runtime stage, so a plain build gives the API image. The builder copies `pyproject.toml` and `uv.lock` and runs `uv sync --locked --no-build` for the `ml`, `llm` and `api` extras on a uv-managed Python, so the image gets exactly the locked versions and no package setup scripts run. The runtime is `gcr.io/distroless/cc-debian13:nonroot`: it ships only that Python, the venv and `src/`, runs as non-root, has no shell, apt or uv, starts uvicorn from the venv and has a `HEALTHCHECK` on `/health`. Change the extras on the `uv sync` line; put any extra build step in the builder stage. The `notebook` stage is the builder plus the `jupyter` extra, used only by the compose `notebook` service. CI's Docker workflow runs the image until it reports healthy and builds the `notebook` target.
+The `Dockerfile` ends on the runtime stage, so a plain build gives the API image. The builder copies `pyproject.toml` and `uv.lock` and runs `uv sync --locked --no-build` for the `ml`, `llm` and `api` extras on a uv-managed Python, so the image gets exactly the locked versions and no package setup scripts run. The runtime is `cgr.dev/chainguard/python`, pinned by digest and used for its patched system libraries: the app runs on that copied Python, venv and `src/` as non-root, with no shell, package manager or uv, starts uvicorn from the venv and has a `HEALTHCHECK` on `/health`. Change the extras on the `uv sync` line; put any extra build step in the builder stage. The `notebook` stage is the builder plus the `jupyter` extra, used only by the compose `notebook` service. CI's Docker workflow runs the image until it reports healthy and builds the `notebook` target.
 
 ## Tooling
 
