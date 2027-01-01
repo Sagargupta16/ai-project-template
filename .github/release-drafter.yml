@@ -14,7 +14,7 @@ categories:
     labels: [dependencies, deps]
     collapse-after: 5
 
-change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR"
 change-title-escapes: '\<*_&'
 
 version-resolver:
